@@ -1,0 +1,54 @@
+/* ---------- Design tokens (from the Figma style guide) ---------- */
+:root {
+  --violet-start: hsl(249, 99%, 64%);
+  --violet-end: hsl(278, 94%, 30%);
+  --red: hsl(0, 100%, 66%);
+
+  --white: hsl(0, 0%, 100%);
+  --light-grey-violet: hsl(270, 3%, 87%);
+  --dark-grey-violet: hsl(279, 6%, 55%);
+  --very-dark-violet: hsl(278, 68%, 11%);
+
+  --radius: 8px;
+  --card-radius: 10px;
+  --font: "Space Grotesk", -apple-system, "Segoe UI", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font);
+  font-size: 18px;
+  color: var(--very-dark-violet);
+  background: var(--white);
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+input {
+  font-family: inherit;
+}
+
+/* Quality floor: always show where the keyboard is */
+:focus-visible {
+  outline: 2px solid var(--violet-start);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

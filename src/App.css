@@ -1,0 +1,80 @@
+.app {
+  min-height: 100vh;
+}
+
+.app__cards {
+  background-image: linear-gradient(
+    160deg,
+    hsl(268, 70%, 26%),
+    hsl(278, 68%, 11%)
+  );
+  position: relative;
+}
+
+/* Soft light bloom on the panel so the flat purple has some depth */
+.app__cards::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    120% 60% at 30% 20%,
+    rgba(255, 255, 255, 0.12),
+    rgba(255, 255, 255, 0) 60%
+  );
+  pointer-events: none;
+}
+
+.app__form {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.app__confirmed {
+  margin: 20px 0 0;
+  font-size: 13px;
+  letter-spacing: 0.4px;
+  color: var(--dark-grey-violet);
+}
+
+/* ---------- Mobile ---------- */
+@media (max-width: 899px) {
+  .app__cards {
+    height: 240px;
+  }
+
+  .app__cards .cards {
+    position: absolute;
+    top: 32px;
+    left: 0;
+    right: 0;
+  }
+
+  .app__form {
+    padding: 90px 24px 48px;
+  }
+}
+
+/* ---------- Desktop ---------- */
+@media (min-width: 900px) {
+  .app {
+    display: flex;
+  }
+
+  .app__cards {
+    flex: 0 0 483px;
+    display: flex;
+    align-items: center;
+    padding-left: 164px;
+  }
+
+  .app__cards .cards {
+    width: 542px;
+  }
+
+  .app__form {
+    flex: 1;
+    padding: 40px 24px;
+  }
+}

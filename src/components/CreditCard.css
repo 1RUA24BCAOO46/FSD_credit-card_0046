@@ -1,0 +1,208 @@
+.cards {
+  position: relative;
+  width: 100%;
+}
+
+.card {
+  border-radius: var(--card-radius);
+  box-shadow: 0 30px 40px -20px rgba(33, 9, 47, 0.4);
+  color: var(--white);
+}
+
+/* ---------- Front ---------- */
+.card--front {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 28px;
+  background-image: linear-gradient(
+    100deg,
+    var(--violet-start),
+    var(--violet-end)
+  );
+  /* A faint diagonal sheen so the plastic doesn't read as flat paper */
+  background-blend-mode: normal;
+  position: relative;
+  overflow: hidden;
+}
+
+.card--front::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    115deg,
+    rgba(255, 255, 255, 0.16),
+    rgba(255, 255, 255, 0) 45%
+  );
+  pointer-events: none;
+}
+
+.card__logo {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.card__logo-dot {
+  width: 47px;
+  height: 47px;
+  border-radius: 50%;
+  background: var(--white);
+}
+
+.card__logo-ring {
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.75);
+}
+
+.card__number {
+  margin: 0;
+  font-size: 28px;
+  letter-spacing: 3.4px;
+  word-spacing: 6px;
+  font-weight: 500;
+}
+
+.card__meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  font-size: 14px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.card__meta p {
+  margin: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.card__expiry {
+  flex-shrink: 0;
+}
+
+/* ---------- Back ---------- */
+.card--back {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background-image: linear-gradient(
+    120deg,
+    hsl(270, 5%, 88%),
+    hsl(270, 4%, 79%)
+  );
+  overflow: hidden;
+}
+
+.card__stripe {
+  height: 54px;
+  background: hsl(270, 6%, 20%);
+  margin-bottom: 30px;
+}
+
+.card__cvc-strip {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  height: 32px;
+  margin: 0 34px;
+  padding-right: 16px;
+  background: hsl(270, 5%, 93%);
+  border-radius: 4px;
+}
+
+.card__cvc {
+  font-size: 14px;
+  letter-spacing: 2px;
+  color: var(--white);
+}
+
+/* ---------- Mobile layout: back behind, front overlapping ---------- */
+@media (max-width: 899px) {
+  .cards {
+    height: 285px;
+  }
+
+  .card {
+    position: absolute;
+    width: 285px;
+    height: 157px;
+  }
+
+  .card--back {
+    top: 0;
+    right: 16px;
+  }
+
+  .card--front {
+    top: 88px;
+    left: 16px;
+    padding: 18px 20px;
+    z-index: 2;
+  }
+
+  .card__logo-dot {
+    width: 32px;
+    height: 32px;
+  }
+
+  .card__logo-ring {
+    width: 12px;
+    height: 12px;
+  }
+
+  .card__number {
+    font-size: 18px;
+    letter-spacing: 2.2px;
+  }
+
+  .card__meta {
+    font-size: 9px;
+    letter-spacing: 1.3px;
+  }
+
+  .card__stripe {
+    height: 34px;
+    margin-bottom: 22px;
+  }
+
+  .card__cvc-strip {
+    height: 22px;
+    margin: 0 22px;
+    padding-right: 12px;
+  }
+
+  .card__cvc {
+    font-size: 9px;
+  }
+}
+
+/* ---------- Desktop layout: front on top-left, back below-right ---------- */
+@media (min-width: 900px) {
+  .cards {
+    height: 560px;
+  }
+
+  .card {
+    position: absolute;
+    width: 447px;
+    height: 245px;
+  }
+
+  .card--front {
+    top: 0;
+    left: 0;
+  }
+
+  .card--back {
+    top: 300px;
+    left: 95px;
+  }
+}

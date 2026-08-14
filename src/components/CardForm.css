@@ -1,0 +1,109 @@
+.card-form {
+  width: 100%;
+  max-width: 381px;
+}
+
+.form-row {
+  margin-bottom: 20px;
+}
+
+.label {
+  display: block;
+  margin-bottom: 9px;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--very-dark-violet);
+}
+
+.field {
+  width: 100%;
+  padding: 11px 16px;
+  font-size: 18px;
+  color: var(--very-dark-violet);
+  background: var(--white);
+  border: 1px solid var(--light-grey-violet);
+  border-radius: var(--radius);
+  transition: border-color 0.2s ease;
+}
+
+.field::placeholder {
+  color: var(--dark-grey-violet);
+  opacity: 0.6;
+}
+
+.field:focus {
+  outline: none;
+  border-color: var(--violet-start);
+  box-shadow: 0 0 0 1px var(--violet-start);
+}
+
+.field--error,
+.field--error:focus {
+  border-color: var(--red);
+  box-shadow: none;
+}
+
+.error {
+  margin: 8px 0 0;
+  font-size: 12px;
+  letter-spacing: 0.2px;
+  color: var(--red);
+}
+
+/* ---------- Expiry + CVC row ---------- */
+.form-row--split {
+  display: flex;
+  gap: 12px;
+}
+
+.expiry {
+  flex: 1 1 50%;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.expiry__inputs {
+  display: flex;
+  gap: 12px;
+}
+
+.expiry__inputs .field {
+  min-width: 0;
+}
+
+.cvc {
+  flex: 1 1 50%;
+  min-width: 0;
+}
+
+/* ---------- Confirm ---------- */
+.confirm {
+  width: 100%;
+  margin-top: 8px;
+  padding: 15px;
+  font-size: 18px;
+  color: var(--white);
+  background: var(--very-dark-violet);
+  border: 0;
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.1s ease;
+}
+
+.confirm:hover {
+  background: hsl(278, 60%, 20%);
+}
+
+.confirm:active {
+  transform: translateY(1px);
+}
+
+@media (max-width: 899px) {
+  .card-form {
+    max-width: 100%;
+  }
+}
